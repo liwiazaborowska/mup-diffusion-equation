@@ -4,4 +4,15 @@ jobs:
   main:
     runs-on: ubuntu-latest
     steps:
-      - run: python -c "print('hello!')"
+      - name: install jupyter
+        run: pip install nbformat ipykernel nbclient
+      - uses: actions/checkout@v7
+      - run: python -c "print('Hello!')"
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+      - run: quarto render article.ipynb --execute --to pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          path: article.pdf
+          archive: false
